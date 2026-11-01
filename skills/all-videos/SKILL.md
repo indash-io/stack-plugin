@@ -186,7 +186,7 @@ El output final **se muestra en el chat Y se guarda en disco** — no es opciona
   - `<concepto-slug>` = el concepto/producto en kebab-case, sin acentos (ej. "Solar 04 demo" → `solar-04-demo`).
   - `v<N>` = versión: `v1` la primera; **versioná, no pises** — si el nombre ya existe, subí a `v2`, `v3`… A/B → sufijo `-A` / `-B`.
 - **Assets** (frames 0 generados, videos descargados, refs auxiliares) van en una subcarpeta homónima sin `.md`: `exports/videos/2026-06-17_solar-04-demo_v1/`.
-- Si **no** hay estructura de cliente en el directorio actual, guardá en `./exports/videos/` del directorio de trabajo (creándolo) y avisale al user que conviene dar de alta el cliente con `new-client` para tener todo ordenado.
+- Si **no** hay estructura de cliente en el directorio actual, guardá en `./exports/videos/` del directorio de trabajo (creándolo) y avisale al user que conviene armar la carpeta del cliente para tener todo ordenado.
 - Al entregar, decí en una línea exactamente dónde lo guardaste (la ruta).
 
 ---

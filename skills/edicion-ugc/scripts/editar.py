@@ -131,7 +131,7 @@ def verificar_entorno(whisper=True, pillow=True, fuente=True):
 # ---- convencion de carpetas del stack --------------------------------------
 NOMBRE_CFG_MARCA = "edicion-ugc.json"
 # Donde busca la config y la placa de la marca, en orden. `brand/` es la carpeta
-# de config por cliente; `assets/` es donde `new-client` deja los assets de marca.
+# de config por cliente; `assets/` es donde la carpeta del cliente guarda los assets de marca.
 SUBCARPETAS_CFG   = ("brand", os.path.join("assets", "brand-kit"))
 SUBCARPETAS_PLACA = ("brand", os.path.join("assets", "logos"))
 

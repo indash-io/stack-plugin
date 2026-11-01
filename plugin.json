@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "indash-stack",
-  "version": "0.20.0",
-  "description": "El stack de creación de contenido de Indash para tu marca: skills de creative performance (onboarding, brief de período, carruseles, stories, Meta ads, video UGC/cinematográfico, locuciones con Gemini TTS, post-producción —montaje determinístico de UGC de avatar y armado de la pieza final con HyperFrames—, y email marketing) + el conector MCP de Indash (tu catálogo, tu brand kit y toda la generación de imagen/video/voz). Conectás tu cuenta con un login y creás el contenido vos mismo.",
+  "version": "0.21.0",
+  "description": "El stack de creación de contenido de Indash para tu marca: skills de video y voz (producción UGC end-to-end, videos multi-shot multi-modelo, locuciones con Gemini TTS) y de post-producción (montaje determinístico de UGC de avatar y armado de la pieza final con HyperFrames) + el conector MCP de Indash (tu catálogo, tu brand kit y toda la generación de imagen/video/voz). Conectás tu cuenta con un login y creás el contenido vos mismo.",
   "author": {
     "name": "Indash",
     "url": "https://www.indash.ai"
@@ -13,10 +13,10 @@
   "keywords": [
     "indash",
     "creative",
-    "instagram",
-    "carrusel",
-    "stories",
-    "nano-banana"
+    "video",
+    "ugc",
+    "voz",
+    "hyperframes"
   ],
   "extensions": {
     "ai.indash.stack": {

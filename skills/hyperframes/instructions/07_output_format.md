@@ -42,8 +42,7 @@ sirva"). Cerrás con la línea de ajustes (ver abajo).
 
 Si **no** hay estructura de cliente en el directorio actual, guardá en
 `./exports/videos/` del directorio de trabajo (creándolo) y avisale al user en
-una línea que conviene dar de alta el cliente con `new-client` para tener todo
-ordenado.
+una línea que conviene armar la carpeta del cliente para tener todo ordenado.
 
 ### Cuando el mismo corte sale en varios formatos
 

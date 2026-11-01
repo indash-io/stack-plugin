@@ -15,7 +15,7 @@ el diagnóstico del entorno (para el mode switcher).
 
 | Carpeta | Qué esperás encontrar |
 |---|---|
-| `exports/videos/` | Clips de `all-videos` y `ugc-video-prompts`, frames 0, MP4 descargados |
+| `exports/videos/` | Clips de `all-videos`, frames 0, MP4 descargados |
 | `<Cliente>/V<N>-<Producto>/` | Salida de `ugc-generator` (estructura propia por video, con `SCRIPTS.md`) |
 | `exports/carruseles/` · `exports/stories/` · `exports/ads/` | Imágenes generadas, útiles como slides fijos o cierres |
 | `assets/products/` | Fotos de producto para inserts y packshots |

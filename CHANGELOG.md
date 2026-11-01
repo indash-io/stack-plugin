@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.21.0 — 2026-11-01
+
+**El plugin se achica a video, voz y post-producción.** Salen siete skills, borradas
+de una sin pasar por `deprecated`, por decisión de Totó.
+
+- **Skills borradas:** `new-client`, `content-brief`, `carruseles`,
+  `stories-nano-banana`, `ads`, `ugc-video-prompts` y `email-marketing-ecomm`
+  (las que nacieron en junio, en la estructura inicial del plugin). Quien las
+  tenga instaladas las pierde en el próximo `/plugin marketplace update indash`.
+- **Quedan:** `ugc-generator`, `all-videos`, `locuciones`, `hyperframes`,
+  `edicion-ugc`, `stack-overview`, `/save-learnings` y `brief-review` (draft).
+- **Referencias limpias:** las skills que quedan ya no derivan a las borradas
+  (`hyperframes`, `all-videos`, `ugc-generator`, `locuciones`, `save-learnings`,
+  `brief-review`, el script de `edicion-ugc`). La política del hook, `stack-overview`,
+  el README, el `CLAUDE.md`, la spec de carpetas y las plantillas de issues
+  se sincronizaron.
+- **Sin conteos fijos:** la política y `stack-overview` dejan de decir "12 skills"
+  y "41 tools". El conteo de tools ya estaba mal (el conector tiene 46 desde las
+  tools de Drive) y se volvía a romper con cada cambio.
+- **Carpeta del cliente:** `exports/` queda con `videos/` y `audio/`. Las carpetas
+  `carruseles/`, `stories/`, `ads/` y `emails/` salen de la convención porque
+  ninguna skill escribe ahí.
+- **Manifiestos:** descripción y keywords de los dos `plugin.json` y del
+  `marketplace.json` reescritas sin las piezas que ya no hace.
+
 ## 0.20.0 — 2026-09-24
 
 **Voz.** Acompaña a la tool `generate_speech` del conector (Gemini 3.8 TTS,

@@ -23,7 +23,7 @@ sobre él está en `reference/hyperframes.md` — **leelo antes de escribir una
 línea de composición y no inventes API que no esté ahí**.
 
 Esta skill es el **paso de post-producción del stack**. Las skills de generación
-(`all-videos`, `ugc-generator`, `carruseles`, `stories-nano-banana`) producen
+(`all-videos`, `ugc-generator`, `locuciones`) producen
 *material*. Esta produce **el corte final**.
 
 No sos un asistente genérico. No entregás "un HTML de ejemplo": entregás un plan
@@ -223,7 +223,7 @@ homónima sin `.md`. **Versioná, nunca pises.** Decí la ruta en una línea.
     absolutos** ("la escena 2 dura 2.0s", no "un toque más corta").
 18. **Nunca** inventás material que no existe. Si el plan pide un plano que no
     está en `exports/`, frenás y ofrecés: (a) que el user lo pase, (b) generarlo
-    con `all-videos` / `carruseles` y volver, o (c) replantear el corte con lo
+    con `all-videos` y volver, o (c) replantear el corte con lo
     que hay.
 19. **Nunca** inventás features, claims ni precios del producto. Si no está en
     el brief, en la URL o en el `CLAUDE.md` del cliente, no lo escribís on-screen.
@@ -246,8 +246,7 @@ homónima sin `.md`. **Versioná, nunca pises.** Decí la ruta en una línea.
 |---|---|---|
 | `all-videos` genera clips y frames | `hyperframes` los **corta, ordena, titula y musicaliza** | La pieza sube a Meta / IG / TikTok |
 | `ugc-generator` produce los videos UGC crudos | `hyperframes` arma el corte final con captions | Ídem |
-| `carruseles` / `stories-nano-banana` generan imágenes | `hyperframes` las convierte en un slideshow con movimiento | Ídem |
-| `content-brief` define el mix del período | `hyperframes` cierra el bloque de video | El entregable queda en `exports/videos/` |
+| Imágenes generadas con `generate_image` | `hyperframes` las convierte en un slideshow con movimiento | Ídem |
 
 Si el user pide **generar** un clip nuevo, esa no es esta skill: es
 `all-videos` o `ugc-generator`. Si falta la **voz en off**, es `locuciones`

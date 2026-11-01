@@ -1,6 +1,6 @@
 ---
 name: ugc-generator
-description: Proceso estándar end-to-end para producir videos UGC para un cliente — desde el pedido hasta los clips verificados en carpeta, generando con el MCP de Indash. Usá esta skill SIEMPRE que haya que producir contenido de video para un cliente, sin importar cómo llegue el pedido — una frase por chat ("hacele un UGC a <cliente> con este producto"), un sheet/template de pedidos, un brief, un audio transcripto, o "seguí con los videos de X". También para onboardear un cliente nuevo de UGC, cargar sus productos al workspace, o crear/actualizar su ficha de marca. Si el usuario menciona avatares, clips, guiones de video, videos de 10 o 20 segundos, o un cliente + producto + video en la misma frase, es esta skill. Para la redacción fina de prompts de modelos (Kling/Veo/Seedance/Nano Banana) usa ugc-video-prompts; esta skill es el proceso que la contiene.
+description: Proceso estándar end-to-end para producir videos UGC para un cliente — desde el pedido hasta los clips verificados en carpeta, generando con el MCP de Indash. Usá esta skill SIEMPRE que haya que producir contenido de video para un cliente, sin importar cómo llegue el pedido — una frase por chat ("hacele un UGC a <cliente> con este producto"), un sheet/template de pedidos, un brief, un audio transcripto, o "seguí con los videos de X". También para onboardear un cliente nuevo de UGC, cargar sus productos al workspace, o crear/actualizar su ficha de marca. Si el usuario menciona avatares, clips, guiones de video, videos de 10 o 20 segundos, o un cliente + producto + video en la misma frase, es esta skill.
 language: es
 owner: lburgwardtr
 status: published
@@ -28,8 +28,8 @@ Eso se logra leyendo, en este orden, lo que ya existe:
    no existe en esta máquina, preguntar UNA vez dónde guarda el trabajo el que
    produce y usar esa): los SCRIPTS.md
    de videos anteriores son la memoria de qué se decidió y por qué. Leer el más
-   reciente alcanza para agarrar el estilo. Si la carpeta la creó la skill
-   `new-client`, su `CLAUDE.md` de marca también es contexto — no lo repitas
+   reciente alcanza para agarrar el estilo. Si la carpeta del cliente
+   tiene `CLAUDE.md` de marca, también es contexto — no lo repitas
    en la ficha, referencialo.
 3. **Productos del workspace** (`list_products` con el workspace_id de la ficha):
    qué ya está cargado, con qué fotos.

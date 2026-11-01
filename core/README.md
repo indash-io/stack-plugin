@@ -19,7 +19,7 @@ core/skills/
 
 ## Quién consume esto
 
-1. **Las skills de este plugin** (carruseles, stories, ads…): sus
+1. **Las skills de este plugin** que generan piezas: sus
    `instructions/05_prompt_engineering.md` son la *aplicación* de estas leyes
    a su workflow. Ante un conflicto de fondo, **core gana** — actualizá la
    aplicación, no el canon.
