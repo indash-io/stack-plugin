@@ -20,7 +20,8 @@ Esta skill también es el **fallback portable de la política del stack**: el ho
 de `SessionStart` que inyecta `hooks/context/stack-policy.md` es específico de
 Claude Code. En clientes que cargan el plugin por la spec Agent Plugins
 (Cursor, Copilot, Codex, Gemini CLI…) ese hook **no corre**, así que las reglas
-del gate de autenticación y de guardado que están más abajo son las que valen.
+del gate de autenticación, de contexto por cliente y de guardado que están más
+abajo son las que valen.
 
 ## Cómo respondés
 
@@ -141,6 +142,24 @@ viene y la metodología con la que Indash arma un brief — **la misma del agent
 de briefs de la app**, servida en vivo. `save_brief` valida el brief, lo guarda
 como borrador en la app, devuelve los chequeos que revisa Indash y, solo cuando
 la persona lo confirma, lo manda a revisión. No consumen crédito.
+
+**El contexto de Indash va antes de producir cualquier pieza.** `get_brand_context`
+no es solo del brief: traelo también para carruseles, stories, ads, videos y
+emails. Devuelve la ficha del onboarding, los archivos de marca del workspace
+(`AGENTS.md`, `BRAND-GUIDELINES.md`, `LEARNINGS.md`, `docs/*.md`) y el índice del
+material original, servido en vivo — no lo recuerdes de otra sesión ni lo
+improvises. Tres reglas:
+
+- **Lo de Indash manda** sobre el `CLAUDE.md` local del cliente: el archivo en
+  disco es la foto del día que se bajó, Indash es lo vigente. Donde se
+  contradigan, gana Indash y decilo en una línea.
+- **Lo que llegue marcado `a confirmar`, `pendiente` o como hipótesis no entra en
+  una pieza.** Es research que la marca todavía no validó: preguntá antes de
+  usarlo. Cuidado especial con precios, plazos, cifras de clientes y claims
+  legales — una web suele decir varias cosas distintas y elegir vos es inventar.
+- Si el contexto avisa que el workspace "no tiene onboarding cargado" pero igual
+  trae archivos de marca, **leé los archivos**: el aviso habla de la ficha, no de
+  ellos.
 
 **Pedidos y colaboración (5)** — `upload_briefs`, `list_briefs`,
 `update_brief_status`, `add_comment`, `list_comments`

@@ -39,9 +39,15 @@ El plugin trae **un solo conector: `indash`**, y es **REQUERIDO**: marca, produc
 
 ### Contexto por cliente
 
-Si la carpeta de trabajo actual corresponde a un cliente y contiene su propio `CLAUDE.md` (o un perfil de cliente), **ese contenido es el contexto canónico del cliente**: marca, tono, paleta, tipografía, links a su Drive/Notion, datos clave. Heredalo en todo lo que produzcas para ese cliente.
+**Antes de producir para un cliente, traé su contexto de Indash** con `get_brand_context`: la ficha del onboarding, los archivos de marca del workspace (`AGENTS.md`, `BRAND-GUIDELINES.md`, `LEARNINGS.md`, `docs/*.md`) y el índice del material original. Se sirve en vivo: no lo recuerdes de otra sesión ni lo improvises. Vale para **toda** skill de ejecución —carruseles, stories, ads, videos, emails—, no solo para los briefs.
 
-- El `CLAUDE.md` de un cliente **gana** sobre defaults genéricos en decisiones de marca (paleta, tono, estética).
+- **Lo de Indash manda** sobre el `CLAUDE.md` local del cliente: el archivo en disco es la foto del día que se bajó, Indash es lo vigente. Donde se contradigan, gana Indash y decilo en una línea.
+- **Lo que llegue marcado `a confirmar`, `pendiente` o como hipótesis no entra en una pieza.** Es research que la marca todavía no validó: preguntá antes de usarlo. Cuidado especial con precios, plazos, cifras de clientes y claims legales — una web suele decir varias cosas distintas y elegir vos es inventar.
+- Si el contexto viene con el aviso de que el workspace "no tiene onboarding cargado" pero igual trae archivos de marca, **leé los archivos**: el aviso habla de la ficha, no de ellos.
+
+Si la carpeta de trabajo actual corresponde a un cliente y contiene su propio `CLAUDE.md` (o un perfil de cliente), **ese contenido completa lo que trajiste de Indash**: marca, tono, paleta, tipografía, links a su Drive/Notion, datos clave. Heredalo en todo lo que produzcas para ese cliente.
+
+- El `CLAUDE.md` de un cliente **gana** sobre defaults genéricos (pero no sobre Indash) en decisiones de marca (paleta, tono, estética).
 - No mezcles contexto entre clientes. Un entregable = un cliente.
 - Si no hay `CLAUDE.md` de cliente, la estética sale del **discovery** (URL + imagen de referencia), nunca de prejuicios sobre la categoría.
 
