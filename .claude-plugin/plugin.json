@@ -1,6 +1,6 @@
 {
   "name": "indash-stack",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "description": "El stack de creación de contenido de Indash para tu marca: skills de video y voz (producción UGC end-to-end, videos multi-shot multi-modelo, locuciones con Gemini TTS) y de post-producción (montaje determinístico de UGC de avatar y armado de la pieza final con HyperFrames) + el conector MCP de Indash (tu catálogo, tu brand kit y toda la generación de imagen/video/voz). Conectás tu cuenta con un login y creás el contenido vos mismo.",
   "author": {
     "name": "Indash",

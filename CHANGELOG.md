@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.22.0 — 2026-12-09
+
+**Nano Banana 3.** Acompaña al modelo `nano-banana-3` del conector (GA 2026-12-08,
+indash-io/mkt-agents PR #373). El modelo ya estaba disponible y cobrando bien,
+pero ninguna skill sabía que existía, así que ningún agente lo iba a elegir.
+
+- **`nano-banana-3` nombrado con su regla de uso** en `core/skills/prompt-craft`
+  y en `stack-overview`: es el más nuevo de la familia y cuesta **los mismos
+  créditos que `nano-banana-2.1` en las tres resoluciones** (25/38/50 a
+  1k/2k/4k), así que no hay razón de precio para no usarlo. Es **opt-in**: el
+  default del tool sigue siendo `nano-banana-2.1` — eso vive en el catálogo del
+  server y las skills no lo contradicen.
+- **Cuándo cada uno:** `nano-banana-3` cuando la persona pide el más nuevo;
+  `nano-banana-2.1` para rehacer o continuar una pieza ya renderizada en `2.1`,
+  porque **no son intercambiables al píxel** (a 4:5, el 2K del `3` devuelve
+  1817x2272 y el del `2.1` devolvía 1856x2304).
+- **`prompt-craft` dejó de mandar IDs del gateway.** Su tabla de selección
+  nombraba `google/gemini-3-pro-image` y `google/gemini-2.5-flash-image-preview`,
+  que **no son valores válidos** del param `model` de `generate_image` — el
+  param toma los alias del catálogo. Y su "default razonable: Gemini Pro para
+  final" empujaba justo al modelo que la auditoría de gasto del 2026-11-20 marcó
+  como el más caro y el peor elegido.
+- **`nano-banana-pro` pasa a ser opt-in explícito** en las dos skills: 4x los
+  créditos del default y gana claro en **una** cosa, texto adentro de la imagen.
+- **Créditos y resoluciones corregidos** en la tabla de `stack-overview`:
+  `nano-banana-2-lite` y `nano-banana` cuestan **lo mismo** que el `2.1` a 1k (no
+  "la mitad" ni "el más barato" — eso quedó viejo cuando `nano-banana-2` se
+  repuntó al `2.1`), la familia `gpt-image` es 200/300/400 créditos a 1k/2k/4k
+  (8x el default) y las tres de OpenAI hacen **1k/2k/4k**, no solo 1k.
+- **`all-videos` ya no fija el modelo del frame 0** en `"nano-banana"` (la
+  generación anterior): deja que salga el default del tool.
+- **Alias viejos documentados como tales:** `nano-banana-2` renderiza y cobra
+  como `nano-banana-2.1`.
+- **Modelos de imagen que no existen, afuera.** `prompt-craft` ofrecía "Imagen /
+  Flux / Grok-Imagine" como alternativas de `generate_image`: `flux-3-max` y
+  `grok-imagine` son modelos de **video** y la Imagen de Google no está en el
+  catálogo. El catálogo de imagen son dos familias, Nano Banana y `gpt-image`.
+
 ## 0.21.0 — 2026-11-01
 
 **El plugin se achica a video, voz y post-producción.** Salen siete skills, borradas

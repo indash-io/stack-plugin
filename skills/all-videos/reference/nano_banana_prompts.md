@@ -1,6 +1,6 @@
 # Nano Banana Prompts — Reference Image Generation
 
-Used by `instructions/ref_maximization.md` when the skill offers to generate a ref image via Gemini 2.5 Flash Image (a.k.a. "Nano Banana"). The output of this file is a prompt the user will paste into their image-gen tool — not a Seedance prompt.
+Used by `instructions/ref_maximization.md` when the skill offers to generate a ref image with the Nano Banana family (the tool default is `nano-banana-2.1`; `nano-banana-3` costs the same if the person asks for the newest). The output of this file is a prompt the user will paste into their image-gen tool — not a Seedance prompt.
 
 The grammar is close to Seedance's director voice (concrete + sensory + technical), with one key difference: **Nano Banana renders a still, not a sequence**, so there are no timestamps, no cuts, no audio. Just the frame.
 
@@ -82,7 +82,7 @@ Empty <surface: matte black acrylic / oak desk>, single <object: golden capsule 
 When the user picks option B for a shot, write a clean code block with **just the Nano Banana prompt** — nothing else. Format:
 
 ````
-**T<n> — <subject>** (Nano Banana prompt, paste into Gemini 2.5 Flash Image):
+**T<n> — <subject>** (Nano Banana prompt):
 
 ```
 <the prompt>
