@@ -1,6 +1,6 @@
 # Nano Banana Prompts — Reference Image Generation
 
-Used by `instructions/ref_maximization.md` when the skill offers to generate a ref image with the Nano Banana family (the tool default is `nano-banana-2.1`; `nano-banana-3` costs the same if the person asks for the newest). The output of this file is a prompt the user will paste into their image-gen tool — not a Seedance prompt.
+Used by `instructions/ref_maximization.md` when the skill offers to generate a ref image with the Nano Banana family (the tool default is `nano-banana-3`; `nano-banana-2.1` costs the same and is the one to name when reproducing an earlier render). The output of this file is a prompt the user will paste into their image-gen tool — not a Seedance prompt.
 
 The grammar is close to Seedance's director voice (concrete + sensory + technical), with one key difference: **Nano Banana renders a still, not a sequence**, so there are no timestamps, no cuts, no audio. Just the frame.
 

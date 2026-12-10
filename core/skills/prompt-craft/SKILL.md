@@ -133,23 +133,27 @@ El catálogo es la fuente de verdad: esta tabla lo resume, no lo reemplaza.
 
 | Caso | Modelo |
 |---|---|
-| **Cualquier cosa, por default** | `nano-banana-2.1` — **es el default del tool**. Mejor balance calidad/precio, aguanta refs y edits, 1k/2k/4k |
-| El más nuevo de la familia (GA 2026-12-08) | `nano-banana-3` — **mismos créditos que el 2.1 en las tres resoluciones** (25/38/50 a 1k/2k/4k). Es **opt-in**: pedilo cuando la persona lo pide |
-| Rehacer o continuar una pieza ya renderizada en 2.1 | `nano-banana-2.1` — **no son intercambiables al píxel**: a 4:5, el 2K del `3` devuelve 1817x2272 y el del `2.1` devolvía 1856x2304 |
-| Iteración rápida (variaciones, drafts) | `nano-banana-2-lite` — ~2s contra ~15-20s, mismos créditos que el 2.1 a 1k, **solo 1k**. Iterá composición acá y rendereá la elegida en `nano-banana-2.1` |
+| **Cualquier cosa, por default** | `nano-banana-3` — **es el default del tool** (Gemini Nano Banana 3, GA 2026-12-08). El más nuevo de la familia, aguanta refs y edits, 1k/2k/4k. 25/38/50 créditos a 1k/2k/4k |
+| **Rehacer o continuar una pieza ya renderizada en `2.1`** | `nano-banana-2.1` — mismos créditos que el default, pero **no son intercambiables al píxel**: a 4:5, el 2K del `3` devuelve 1817x2272 y el del `2.1` devolvía 1856x2304. Es la razón para nombrarlo: reproducibilidad, no precio |
+| Iteración rápida (variaciones, drafts) | `nano-banana-2-lite` — ~2s contra ~15-20s, mismos créditos que el default a 1k, **solo 1k**. Iterá composición acá y rendereá la elegida en el default |
 | **Texto adentro de la imagen** (titular, packaging legible, placa) | `nano-banana-pro` — **4x los créditos del default**. Es lo único en lo que gana claro: si el prompt dice "no text", no lo levantes |
 | Edit puntual con control fino | `gpt-image-2.5-sunburst` (la tool rutea por `/v1/images/edits` cuando hay refs) |
 | OpenAI ya es la respuesta y querés el rápido | `gpt-image-2.5-flare` — mismos créditos que `sunburst` a la mitad de latencia |
 
-**Default razonable**: `nano-banana-2.1` para todo, `nano-banana-2-lite` para
+**Default razonable**: `nano-banana-3` para todo, `nano-banana-2-lite` para
 iterar, `nano-banana-pro` **solo** si hay texto en la imagen. Ojo con la familia
 `gpt-image`: son **200/300/400 créditos a 1k/2k/4k, 8x el default** — no es el
 lugar para volumen ni para iterar.
 
+Moverse del default es **opt-in**: se hace cuando la pieza necesita para lo que
+ese otro modelo *sirve*, o cuando la persona pidió ese modelo **en esta
+conversación** — nunca por tu cuenta porque uno se lea como "el mejor". Y un
+pedido que cubrió una imagen **no se arrastra** al batch siguiente.
+
 **Alias viejos**: `nano-banana-2` es un alias deprecado de `nano-banana-2.1`
-(renderiza y cobra como 2.1) y `nano-banana` es la generación anterior, solo 1k y
-a los mismos créditos que el 2.1 — nombralos únicamente para reproducir un render
-viejo.
+(renderiza y cobra como 2.1 — **no** como el default) y `nano-banana` es la
+generación anterior, solo 1k y a los mismos créditos que el default — nombralos
+únicamente para reproducir un render viejo.
 
 ---
 
@@ -157,11 +161,11 @@ viejo.
 
 La tool `generate_image` abstrae esto, pero conviene saber qué hace por debajo para escribir bien el prompt:
 
-- **Familia Nano Banana** (`nano-banana-2.1`, `nano-banana-3`, `nano-banana-2-lite`, `nano-banana-pro`): las refs viajan como bloques `image_url` en `chat/completions`. Funciona perfecto con texto + N imágenes. **Pasale las refs, mencionalas en el prompt.**
+- **Familia Nano Banana** (`nano-banana-3`, `nano-banana-2.1`, `nano-banana-2-lite`, `nano-banana-pro`): las refs viajan como bloques `image_url` en `chat/completions`. Funciona perfecto con texto + N imágenes. **Pasale las refs, mencionalas en el prompt.**
 - **Familia gpt-image** (`gpt-image-2`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`): si pasás `reference_paths`, la tool va por `/v1/images/edits` (multipart). La primera imagen es la "base", las demás son adicionales. Si NO pasás refs, va por `/v1/images/generations` (texto puro). **`sunburst` es el que mejor sostiene el control en ediciones**; `flare` es el rápido para explorar.
 - **No hay otros**: el catálogo de imagen son esas dos familias y nada más. `flux-3-max` y `grok-imagine` son modelos de **video** (`generate_video`), no de imagen, e "Imagen" de Google no está en el catálogo. Si los pasás como `model` de `generate_image`, la tool rechaza el valor.
 
-**Regla simple**: si querés refs y dudás, usá `nano-banana-2.1`.
+**Regla simple**: si querés refs y dudás, usá el default, `nano-banana-3`.
 
 ---
 

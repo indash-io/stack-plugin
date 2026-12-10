@@ -246,11 +246,11 @@ en vez de un texto-a-imagen genérico, y es lo que da fidelidad de marca.
 
 | Modelo | Qué es | Resoluciones |
 |---|---|---|
-| `nano-banana-2.1` | Gemini Nano Banana 2.1 — **el default del tool**, mejor balance calidad/precio. 25/38/50 créditos a 1k/2k/4k | 1k / 2k / 4k |
-| `nano-banana-3` | Gemini Nano Banana 3 (GA 2026-12-08) — el más nuevo, **a los mismos créditos que el `2.1` en las tres resoluciones**. Es **opt-in**: el default sigue siendo el `2.1`, así que se usa cuando la persona lo pide. No son intercambiables al píxel (a 4:5, su 2K sale 1817x2272 y el del `2.1` salía 1856x2304): para rehacer o continuar una pieza ya renderizada en `2.1`, quedate en `2.1` | 1k / 2k / 4k |
-| `nano-banana-2-lite` | Gemini 3.1 Flash-Lite Image — el más rápido (~2s contra ~15-20s), **mismos créditos que el `2.1` a 1k**. **El tier para draftear**: iterá composición acá y hacé el final en `nano-banana-2.1` | solo 1k |
+| `nano-banana-3` | Gemini Nano Banana 3 (GA 2026-12-08) — **el default del tool**, el más nuevo de la familia. 25/38/50 créditos a 1k/2k/4k | 1k / 2k / 4k |
+| `nano-banana-2.1` | Gemini Nano Banana 2.1 — el default anterior, **a los mismos créditos** que el `3`. Queda para **reproducibilidad**: no son intercambiables al píxel (a 4:5, el 2K del `3` sale 1817x2272 y el del `2.1` salía 1856x2304), así que para rehacer o continuar una pieza ya renderizada en `2.1`, quedate en `2.1` | 1k / 2k / 4k |
+| `nano-banana-2-lite` | Gemini 3.1 Flash-Lite Image — el más rápido (~2s contra ~15-20s), **mismos créditos que el default a 1k**. **El tier para draftear**: iterá composición acá y hacé el final en el default | solo 1k |
 | `nano-banana-pro` | Gemini 3 Pro Image — **4x los créditos del default**. Gana claro en **una** cosa: texto adentro de la imagen. Si el prompt dice "no text", no es este | 1k / 2k / 4k |
-| `nano-banana` | Gemini 2.5 Flash Image — generación anterior, a los mismos créditos que el `2.1` a 1k. Solo para reproducir un render viejo | solo 1k |
+| `nano-banana` | Gemini 2.5 Flash Image — generación anterior, a los mismos créditos que el default a 1k. Solo para reproducir un render viejo | solo 1k |
 | `gpt-image-2` | OpenAI GPT Image 2 — lo superó `-2.5-flare`, que cuesta lo mismo y es más rápido. Solo para reproducir un render viejo | 1k / 2k / 4k |
 | `gpt-image-2.5-flare` | GPT Image 2.5 Flare — mejor que el 2 a la **mitad de latencia**, mismos créditos. El de la familia cuando OpenAI ya es la respuesta | 1k / 2k / 4k |
 | `gpt-image-2.5-sunburst` | GPT Image 2.5 Sunburst — control más fino en ediciones, más lento. OpenAI lo posiciona para *campaign creative* y foto de producto terminada: usalo en el **entregable final**, no explorando | 1k / 2k / 4k |
@@ -258,7 +258,10 @@ en vez de un texto-a-imagen genérico, y es lo que da fidelidad de marca.
 La familia `gpt-image` son **200/300/400 créditos a 1k/2k/4k, 8x el default** —
 no es el lugar para volumen ni para iterar. `nano-banana-2` sigue aceptándose,
 pero es un **alias deprecado** de `nano-banana-2.1`: renderiza y cobra como el
-`2.1`.
+`2.1`, **no** como el default.
+
+Moverse del default es **opt-in**: solo cuando la pieza necesita para lo que ese
+otro modelo sirve, o cuando la persona lo pidió en esa conversación.
 
 **Modelos de video** — cada uno acepta un set distinto de referencias:
 

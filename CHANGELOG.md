@@ -1,21 +1,29 @@
 # Changelog
 
-## 0.22.0 — 2026-12-09
+## 0.22.0 — 2026-12-10
 
-**Nano Banana 3.** Acompaña al modelo `nano-banana-3` del conector (GA 2026-12-08,
-indash-io/mkt-agents PR #373). El modelo ya estaba disponible y cobrando bien,
-pero ninguna skill sabía que existía, así que ningún agente lo iba a elegir.
+**Nano Banana 3 pasa a ser el default.** Acompaña al modelo `nano-banana-3` del
+conector (GA 2026-12-08, indash-io/mkt-agents PR #373). El modelo ya estaba
+disponible y cobrando bien, pero ninguna skill sabía que existía, así que ningún
+agente lo iba a elegir.
 
-- **`nano-banana-3` nombrado con su regla de uso** en `core/skills/prompt-craft`
-  y en `stack-overview`: es el más nuevo de la familia y cuesta **los mismos
-  créditos que `nano-banana-2.1` en las tres resoluciones** (25/38/50 a
-  1k/2k/4k), así que no hay razón de precio para no usarlo. Es **opt-in**: el
-  default del tool sigue siendo `nano-banana-2.1` — eso vive en el catálogo del
-  server y las skills no lo contradicen.
-- **Cuándo cada uno:** `nano-banana-3` cuando la persona pide el más nuevo;
-  `nano-banana-2.1` para rehacer o continuar una pieza ya renderizada en `2.1`,
-  porque **no son intercambiables al píxel** (a 4:5, el 2K del `3` devuelve
-  1817x2272 y el del `2.1` devolvía 1856x2304).
+> **Requiere el PR del server que mueve el default.** El default del tool vive en
+> el catálogo de `indash-io/mkt-agents`, no acá. **No taguear ni publicar este
+> release antes de que ese PR mergee**, o las skills contradicen al catálogo.
+
+- **`nano-banana-3` es el default** en `core/skills/prompt-craft` y en
+  `stack-overview`: el más nuevo de la familia, 25/38/50 créditos a 1k/2k/4k.
+  Decisión de Totó del 2026-12-10, sobre el dato de que cuesta **exactamente lo
+  mismo** que `nano-banana-2.1`, arriba y abajo (mismos créditos y mismo precio
+  upstream en las tres resoluciones).
+- **`nano-banana-2.1` queda por reproducibilidad, no por precio.** Cuesta igual,
+  pero **no son intercambiables al píxel**: a 4:5, el 2K del `3` devuelve
+  1817x2272 y el del `2.1` devolvía 1856x2304. Es el modelo a nombrar para
+  rehacer o continuar una pieza ya renderizada en `2.1`.
+- **La regla de opt-in se conserva**, solo cambia cuál es el default: moverse del
+  default se hace cuando la pieza necesita para lo que ese otro modelo sirve, o
+  cuando la persona lo pidió en esa conversación — nunca porque uno se lea como
+  "el mejor", y un pedido que cubrió una imagen no se arrastra al batch siguiente.
 - **`prompt-craft` dejó de mandar IDs del gateway.** Su tabla de selección
   nombraba `google/gemini-3-pro-image` y `google/gemini-2.5-flash-image-preview`,
   que **no son valores válidos** del param `model` de `generate_image` — el
@@ -31,8 +39,14 @@ pero ninguna skill sabía que existía, así que ningún agente lo iba a elegir.
   (8x el default) y las tres de OpenAI hacen **1k/2k/4k**, no solo 1k.
 - **`all-videos` ya no fija el modelo del frame 0** en `"nano-banana"` (la
   generación anterior): deja que salga el default del tool.
+- **Sin medición de calidad propia.** De `nano-banana-3` está verificado que
+  renderiza, cobra la fila correcta y devuelve las dimensiones esperadas — no que
+  rinda mejor en frames de producto o UGC. El default se movió por paridad de
+  precio y por ser el más nuevo, no por un A/B nuestro.
 - **Alias viejos documentados como tales:** `nano-banana-2` renderiza y cobra
-  como `nano-banana-2.1`.
+  como `nano-banana-2.1` — **no** como el default nuevo. El alias no se repunta:
+  arrastra la fila de billing y cambiaría en silencio lo que renderizan Studio y
+  las skills que lo nombran a mano.
 - **Modelos de imagen que no existen, afuera.** `prompt-craft` ofrecía "Imagen /
   Flux / Grok-Imagine" como alternativas de `generate_image`: `flux-3-max` y
   `grok-imagine` son modelos de **video** y la Imagen de Google no está en el
