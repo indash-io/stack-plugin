@@ -16,16 +16,14 @@ body:
       label: Skill
       description: ¿A cuál de las skills del stack le pega este cambio?
       options:
-        - ads
         - all-videos
-        - carruseles
-        - content-brief
-        - email-marketing-ecomm
-        - new-client
+        - brief-review
+        - edicion-ugc
+        - hyperframes
+        - locuciones
+        - save-learnings
         - stack-overview
-        - stories-nano-banana
         - ugc-generator
-        - ugc-video-prompts
     validations:
       required: true
 

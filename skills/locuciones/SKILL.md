@@ -54,8 +54,8 @@ regenerás con la dirección ajustada.
   usan y que no. Lo heredás en el guion y en la dirección. Si falta el
   `CLAUDE.md`, el tono sale del pedido y del sitio del producto, nunca de
   prejuicios sobre la categoría.
-- **Si el guion viene de otra skill** (`all-videos`, `ugc-generator`,
-  `ugc-video-prompts`, `content-brief`), leé el `.md` de esa pieza en
+- **Si el guion viene de otra skill** (`all-videos`, `ugc-generator`),
+  leé el `.md` de esa pieza en
   `exports/`: ahí están la duración objetivo, el tono y el hook. No repreguntes
   lo que ya está escrito.
 

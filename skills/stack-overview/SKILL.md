@@ -1,6 +1,6 @@
 ---
 name: stack-overview
-description: Explica qué es y qué puede hacer el stack de Indash — las 12 skills de creative performance, las 41 tools del conector MCP, cómo se actualizan las skills, qué queda guardado en Indash y qué en disco, y qué tipos de referencia (imagen, video y audio) soporta cada modelo. Disparala cuando el user pregunte "qué puedo hacer", "qué hace esto", "qué skills hay", "cómo funciona el stack", "se puede pasar un video de referencia", "se actualizan las skills", "dónde se guarda", "qué es /save-learnings", "cómo se guarda lo que aprendimos", "what can this do", o pida un tour/overview de las capacidades. También es la política del stack para clientes que no ejecutan el hook de SessionStart.
+description: Explica qué es y qué puede hacer el stack de Indash — las skills de creative performance, las tools del conector MCP, cómo se actualizan las skills, qué queda guardado en Indash y qué en disco, y qué tipos de referencia (imagen, video y audio) soporta cada modelo. Disparala cuando el user pregunte "qué puedo hacer", "qué hace esto", "qué skills hay", "cómo funciona el stack", "se puede pasar un video de referencia", "se actualizan las skills", "dónde se guarda", "qué es /save-learnings", "cómo se guarda lo que aprendimos", "what can this do", o pida un tour/overview de las capacidades. También es la política del stack para clientes que no ejecutan el hook de SessionStart.
 language: es
 owner: manuel-soria
 status: published
@@ -20,13 +20,14 @@ Esta skill también es el **fallback portable de la política del stack**: el ho
 de `SessionStart` que inyecta `hooks/context/stack-policy.md` es específico de
 Claude Code. En clientes que cargan el plugin por la spec Agent Plugins
 (Cursor, Copilot, Codex, Gemini CLI…) ese hook **no corre**, así que las reglas
-del gate de autenticación y de guardado que están más abajo son las que valen.
+del gate de autenticación, de contexto por cliente y de guardado que están más
+abajo son las que valen.
 
 ## Cómo respondés
 
 Adaptá el nivel al pedido — no vuelques todo el documento cada vez:
 
-- **"¿Qué puedo hacer?" / tour general** → el mapa de las 12 skills + las
+- **"¿Qué puedo hacer?" / tour general** → el mapa de las skills + las
   familias de capacidades del MCP, en no más de una pantalla. Cerrá con **dos o
   tres pedidos de ejemplo** que la persona pueda copiar tal cual.
 - **Pregunta puntual** (video de referencia, dónde se guarda, actualizaciones) →
@@ -38,32 +39,20 @@ Antes de listar capacidades de generación, chequeá si el conector `indash` est
 conectado (ver *Gate de autenticación*). Si no lo está, aclaralo arriba de todo:
 lo que sigue describe lo que va a poder hacer una vez conectado.
 
-## 1. Las 12 skills
+## 1. Las skills
 
 Cada una se dispara sola cuando el pedido coincide — la persona no invoca nada a
 mano.
-
-**Onboarding y planificación**
-
-| Skill | Qué hace | Se dispara con |
-|---|---|---|
-| `new-client` | El onboarding entero de una marca en Indash, conversando: ubica el workspace, carga el material al mismo onboarding de la app (el cliente de a una cosa, o alguien de Indash en su nombre con una carpeta con PDFs, capturas y audios), conecta la tienda, cierra con el inventario y su veredicto, y corre el análisis derivado (voz, objeciones, verbatims, avatar, sistema visual) para que la persona lo confirme rama por rama. Guarda el material crudo, sin resumir ni inferir. Al final, opcional, arma la carpeta local con el `CLAUDE.md` escrito desde Indash. Es lo que después lee `content-brief` | *"nuevo cliente: Acme"*, *"quiero cargar mi marca en Indash"*, *"el cliente me mandó todo esto, cargalo"* |
-| `content-brief` | Brief de contenido del período, con el contexto de marca y la metodología del agente de briefs de la app: mensajes con fuente y cada pieza con copy literal. Lo guarda en Indash para revisión y dice qué skill ejecuta cada tipo de pieza | *"armá el brief de junio"* |
 
 **Ejecución de contenido**
 
 | Skill | Entregable | Se dispara con |
 |---|---|---|
-| `carruseles` | Carrusel 4:5 (1080×1350): shot list + **imágenes generadas** | *"armá un carrusel para \<URL\>"* |
-| `stories-nano-banana` | Secuencia de Stories 9:16 (1080×1920) con sticker de engagement y texto en zona segura | *"necesito stories para \<URL\>"* |
-| `ads` | 3-5 Meta ads (FB/IG): imagen final + copy completo (Primary Text, Headline, Description, CTA) | *"hacé 3 ads para \<producto\>"* |
-| `ugc-video-prompts` | Paquete de video UGC (Kling / Veo / Seedance + first/last frame con Nano Banana) | *"armá un UGC para \<producto\>"* |
 | `ugc-generator` | Producción end-to-end de videos UGC: guiones → frames → clips generados y verificados, con 2 gates de aprobación | *"hacele 2 videos de 10s a \<cliente\> con \<producto\>"* |
 | `locuciones` | **Voz en off / text-to-speech** con Gemini 3.8 TTS: guion para el oído, voz del roster de 30 (con audición), dirección en lenguaje natural por pieza y por línea, tags de vocalización, escenas de dos voces. WAV en la galería + guion dirigido en disco. El agente no escucha el resultado: la persona elige | *"generá la voz para el reel"*, *"leé este guion con una voz"* |
 | `all-videos` | Videos de marketing multi-shot con selección de modelo por shot (Seedance 2.0/2.5, Omni, Veo, Kling) | *"un video cinematográfico de marca"* |
 | `hyperframes` | **Post-producción creativa**: edita y ensambla los clips e imágenes ya generados en la pieza final (cortes, transiciones, captions en zona segura, música/VO) con HyperFrames, en 9:16 / 4:5 / 1:1 / 16:9 | *"editame un reel con los clips de \<producto\>"* |
 | `edicion-ugc` | **Montaje determinístico de UGC de avatar**: recorta silencios, detecta y tapa morphs con B-roll, quema subtítulos y pega la placa de la marca, con reglas medidas contra 21 ediciones manuales. Corre local (macOS + ffmpeg + whisper-cpp), sin créditos | *"editá estos clips de UGC"*, *"revisá si hay morph"* |
-| `email-marketing-ecomm` | 3 variantes de mail promo DTC (HTML + PNG) listas para Klaviyo / Mailchimp | *"armá un mail promo"* |
 
 Todas siguen el mismo workflow estricto: **intake → discovery en silencio
 (scraping + análisis de imagen) → una sola pregunta consolidada de decisiones →
@@ -71,7 +60,7 @@ concepto → prompts → self-check → output**. Ninguna genera sin confirmar a
 
 ### Y una skill que invocás vos: `/save-learnings`
 
-Las 12 skills se disparan solas. **`/save-learnings` no**: lo escribe la persona
+Las skills de arriba se disparan solas. **`/save-learnings` no**: lo escribe la persona
 en el chat, **a conciencia**, cuando sabe que la sesión dejó algo para guardar —
 no como cierre automático de cada entrega.
 
@@ -99,7 +88,7 @@ sesión hubo fricción con una skill** — la persona pidió rehacer algo, corri
 la skill o dijo que algo no le sirvió — en una línea al final del handoff. Si la
 entrega salió derecho, no lo menciones. Y **no lo ejecutes por tu cuenta**.
 
-## 2. Las 41 tools del conector `indash`
+## 2. Las tools del conector `indash`
 
 Nueve familias. Las skills las usan solas; la persona no las llama a mano.
 
@@ -130,7 +119,7 @@ Suben una pieza a la galería de la marca en Indash y listan lo que ya hay.
 **El onboarding de marca (6)** — `get_brand_onboarding`, `update_brand_onboarding`,
 `create_onboarding_uploads`, `run_brand_onboarding_action`, `analyze_brand`,
 `confirm_brand_analysis`
-Lo que usa `new-client`. Es el mismo onboarding de la app
+Es el mismo onboarding de la app
 (`/w/<slug>/onboarding`) y escribe al mismo lugar, así que se puede hacer mitad
 acá y mitad allá. `get_brand_onboarding` trae lo cargado, el inventario con su
 veredicto, qué pedir ahora y la guía de conducción. `update_brand_onboarding`
@@ -146,13 +135,31 @@ confirme** con `confirm_brand_analysis`, rama por rama (confirmar o rechazar,
 sin editar). Sin reseñas y sin corpus no hay análisis. No consumen crédito.
 
 **El brief del período (2)** — `get_brand_context`, `save_brief`
-Lo que usa `content-brief`. `get_brand_context` trae el contexto de marca que
+`get_brand_context` trae el contexto de marca que
 cargó el cliente en su onboarding (con los archivos originales: las imágenes se
 ven, el resto llega como URL firmada), el plan con su cupo, el período que
 viene y la metodología con la que Indash arma un brief — **la misma del agente
 de briefs de la app**, servida en vivo. `save_brief` valida el brief, lo guarda
 como borrador en la app, devuelve los chequeos que revisa Indash y, solo cuando
 la persona lo confirma, lo manda a revisión. No consumen crédito.
+
+**El contexto de Indash va antes de producir cualquier pieza.** `get_brand_context`
+no es solo del brief: traelo también para carruseles, stories, ads, videos y
+emails. Devuelve la ficha del onboarding, los archivos de marca del workspace
+(`AGENTS.md`, `BRAND-GUIDELINES.md`, `LEARNINGS.md`, `docs/*.md`) y el índice del
+material original, servido en vivo — no lo recuerdes de otra sesión ni lo
+improvises. Tres reglas:
+
+- **Lo de Indash manda** sobre el `CLAUDE.md` local del cliente: el archivo en
+  disco es la foto del día que se bajó, Indash es lo vigente. Donde se
+  contradigan, gana Indash y decilo en una línea.
+- **Lo que llegue marcado `a confirmar`, `pendiente` o como hipótesis no entra en
+  una pieza.** Es research que la marca todavía no validó: preguntá antes de
+  usarlo. Cuidado especial con precios, plazos, cifras de clientes y claims
+  legales — una web suele decir varias cosas distintas y elegir vos es inventar.
+- Si el contexto avisa que el workspace "no tiene onboarding cargado" pero igual
+  trae archivos de marca, **leé los archivos**: el aviso habla de la ficha, no de
+  ellos.
 
 **Pedidos y colaboración (5)** — `upload_briefs`, `list_briefs`,
 `update_brief_status`, `add_comment`, `list_comments`
@@ -170,13 +177,13 @@ Las skills que viven **en la cuenta de Indash** de la marca, no en el plugin.
 Hay **dos** conjuntos de skills, y se actualizan distinto. Es la confusión más
 común:
 
-| | Skills del plugin (las 12 de arriba) | Skills del workspace |
+| | Skills del plugin (las de arriba) | Skills del workspace |
 |---|---|---|
 | Dónde viven | En este repo, instaladas en la máquina | En la cuenta de Indash de la marca |
 | Cómo se leen | Las carga el cliente al iniciar sesión | `list_skills` / `get_skill`, en vivo |
 | Cómo se actualizan | **Manual**: `/plugin marketplace update indash` y reiniciar la sesión | **Solas** — se editan en la app y el próximo llamado ya trae lo nuevo |
 
-Es decir: **las 12 skills del plugin NO se actualizan solas.** Si el equipo de
+Es decir: **las skills del plugin NO se actualizan solas.** Si el equipo de
 Indash publica una versión nueva, hay que correr el `marketplace update`. Si
 alguien reporta que "una skill quedó vieja", eso es lo primero a chequear.
 
@@ -199,7 +206,7 @@ mostrarse en el chat:
 
 ```
 <cliente>/
-  exports/carruseles/  stories/  ads/  videos/  emails/
+  exports/videos/  audio/
   briefs/
   assets/  creatives/  versions/
 ```
@@ -211,7 +218,7 @@ versión.
 **En Indash (la app)** — solo lo que se sube explícitamente:
 
 - `upload_creative` / `promote_creative` → la pieza entra a la galería de la marca.
-- `update_brand_onboarding` / `analyze_brand` → el material de la marca y su análisis quedan en su onboarding, el mismo que se ve en la app. `new-client` no guarda nada en disco salvo que la persona pida la carpeta local.
+- `update_brand_onboarding` / `analyze_brand` → el material de la marca y su análisis quedan en su onboarding, el mismo que se ve en la app.
 - `save_brief` → el brief del período queda como borrador en la app, con su URL; con confirmación de la persona, pasa a revisión de Indash.
 - `upload_briefs` → un pedido de pieza entra al kanban del equipo.
 - `create_product` / `add_product_images` / `update_brand_kit` → cambian el catálogo y la identidad de la marca.
@@ -239,13 +246,22 @@ en vez de un texto-a-imagen genérico, y es lo que da fidelidad de marca.
 
 | Modelo | Qué es | Resoluciones |
 |---|---|---|
-| `nano-banana-2` | Gemini 3.1 Flash Image — **default**, mejor balance calidad/precio | 1k / 2k / 4k |
-| `nano-banana-2-lite` | Gemini 3.1 Flash-Lite Image — la mitad de créditos que `nano-banana-2` y el más rápido. **El tier para draftear**: iterá composición acá y hacé el final en `nano-banana-2` o `-pro` | solo 1k |
-| `nano-banana-pro` | Gemini 3 Pro Image — máxima calidad, más caro y lento | 1k / 2k / 4k |
-| `nano-banana` | Gemini 2.5 Flash Image — el más barato | solo 1k |
-| `gpt-image-2` | OpenAI GPT Image 2 | 1k |
-| `gpt-image-2.5-flare` | GPT Image 2.5 Flare — mejor que el 2 a la **mitad de latencia**, mismos créditos. El default cuando querés OpenAI | 1k |
-| `gpt-image-2.5-sunburst` | GPT Image 2.5 Sunburst — control más fino en ediciones, más lento. OpenAI lo posiciona para *campaign creative* y foto de producto terminada: usalo en el **entregable final**, no explorando | 1k |
+| `nano-banana-3` | Gemini Nano Banana 3 (GA 2026-12-08) — **el default del tool**, el más nuevo de la familia. 25/38/50 créditos a 1k/2k/4k | 1k / 2k / 4k |
+| `nano-banana-2.1` | Gemini Nano Banana 2.1 — el default anterior, **a los mismos créditos** que el `3`. Queda para **reproducibilidad**: no son intercambiables al píxel (a 4:5, el 2K del `3` sale 1817x2272 y el del `2.1` salía 1856x2304), así que para rehacer o continuar una pieza ya renderizada en `2.1`, quedate en `2.1` | 1k / 2k / 4k |
+| `nano-banana-2-lite` | Gemini 3.1 Flash-Lite Image — el más rápido (~2s contra ~15-20s), **mismos créditos que el default a 1k**. **El tier para draftear**: iterá composición acá y hacé el final en el default | solo 1k |
+| `nano-banana-pro` | Gemini 3 Pro Image — **4x los créditos del default**. Gana claro en **una** cosa: texto adentro de la imagen. Si el prompt dice "no text", no es este | 1k / 2k / 4k |
+| `nano-banana` | Gemini 2.5 Flash Image — generación anterior, a los mismos créditos que el default a 1k. Solo para reproducir un render viejo | solo 1k |
+| `gpt-image-2` | OpenAI GPT Image 2 — lo superó `-2.5-flare`, que cuesta lo mismo y es más rápido. Solo para reproducir un render viejo | 1k / 2k / 4k |
+| `gpt-image-2.5-flare` | GPT Image 2.5 Flare — mejor que el 2 a la **mitad de latencia**, mismos créditos. El de la familia cuando OpenAI ya es la respuesta | 1k / 2k / 4k |
+| `gpt-image-2.5-sunburst` | GPT Image 2.5 Sunburst — control más fino en ediciones, más lento. OpenAI lo posiciona para *campaign creative* y foto de producto terminada: usalo en el **entregable final**, no explorando | 1k / 2k / 4k |
+
+La familia `gpt-image` son **200/300/400 créditos a 1k/2k/4k, 8x el default** —
+no es el lugar para volumen ni para iterar. `nano-banana-2` sigue aceptándose,
+pero es un **alias deprecado** de `nano-banana-2.1`: renderiza y cobra como el
+`2.1`, **no** como el default.
+
+Moverse del default es **opt-in**: solo cuando la pieza necesita para lo que ese
+otro modelo sirve, o cuando la persona lo pidió en esa conversación.
 
 **Modelos de video** — cada uno acepta un set distinto de referencias:
 
@@ -365,7 +381,7 @@ tool todavía no la ofrece).
 Si el clip pesa más de 12 MB o el modelo tiene que ser otro, los caminos
 alternativos siguen siendo válidos: sacar frames y pasarlos como imágenes de
 referencia, describir el movimiento en el prompt (para eso están
-`all-videos` y `ugc-video-prompts`), o guardar la referencia con
+`all-videos`), o guardar la referencia con
 `add_inspiration`.
 
 ### El video tarda
@@ -421,7 +437,7 @@ como fuente de contexto. Ninguna skill los requiere.
 
 `generate_image` y `generate_video` **consumen créditos** de la cuenta de Indash.
 El costo depende del modelo y, en imagen, de la resolución — 4k cuesta más que
-1k, `nano-banana-pro` más que `nano-banana`. Se cobra por adelantado y se
+1k, `nano-banana-pro` 4x más que el default. Se cobra por adelantado y se
 reembolsa si el render falla. Si no hay créditos, la tool devuelve un error
 accionable: no reintentes en loop, decíselo a la persona.
 

@@ -1,6 +1,6 @@
 ---
 name: prompt-craft
-description: "Conocimiento universal de prompt engineering para generación y edición de imágenes con cualquier modelo (Gemini multimodal, gpt-image, Imagen). Se carga siempre que la tarea involucre escribir o ajustar un prompt para generate_image. Cubre: leyes del prompting cinematográfico, cómo anclar referencias por modelo, edit vs generate, personas, errores comunes."
+description: "Conocimiento universal de prompt engineering para generación y edición de imágenes con cualquier modelo (familia Nano Banana, gpt-image). Se carga siempre que la tarea involucre escribir o ajustar un prompt para generate_image. Cubre: leyes del prompting cinematográfico, cómo anclar referencias por modelo, edit vs generate, personas, errores comunes."
 language: es
 owner: manuel-soria
 status: published
@@ -17,7 +17,7 @@ Aplica a TODO formato (story, carrusel, post, edit, single image) y a TODOS los 
 
 ### Ley 1 — Lenguaje natural narrativo, no keywords
 
-Los modelos modernos (Gemini, gpt-image, Imagen) fueron entrenados con captions tipo descripción humana. **Rinden mejor con prosa fluida, no con listas de keywords pegoteadas.**
+Los modelos modernos (Nano Banana, gpt-image) fueron entrenados con captions tipo descripción humana. **Rinden mejor con prosa fluida, no con listas de keywords pegoteadas.**
 
 - ❌ *"perfume bottle, marble, golden hour, 85mm, f/2.0, editorial, luxury, warm tones, cinematic, photorealistic, 8k, masterpiece"*
 - ✅ *"Un frasco de perfume sobre un pedestal de mármol gastado, iluminado por la luz cálida del atardecer entrando por una ventana lateral. Tomado con lente de 85mm a f/2.0, mood de lujo silencioso."*
@@ -127,15 +127,33 @@ El usuario tiene una imagen base y quiere cambiarle algo: el fondo, un elemento,
 
 ### Cuándo elegir qué modelo
 
+Lo que va en el param `model` de `generate_image` son los **alias del catálogo
+del server**, no los IDs del gateway (`google/gemini-…` no es un valor válido).
+El catálogo es la fuente de verdad: esta tabla lo resume, no lo reemplaza.
+
 | Caso | Modelo |
 |---|---|
-| Generate con refs (consistencia de producto, multi-image) | `google/gemini-3-pro-image` (alta calidad) o `google/gemini-2.5-flash-image-preview` (rápido) |
-| Edit puntual de una imagen existente | `gpt-image-2.5-sunburst` (la tool ya rutea por `/v1/images/edits` cuando hay refs) o Gemini multimodal |
-| Generate sin refs (texto puro a imagen) | Gemini o la familia `gpt-image` |
-| Iteración rápida (variaciones, drafts) | `google/gemini-2.5-flash-image-preview` |
-| Output final de campaña | `google/gemini-3-pro-image` |
+| **Cualquier cosa, por default** | `nano-banana-3` — **es el default del tool** (Gemini Nano Banana 3, GA 2026-12-08). El más nuevo de la familia, aguanta refs y edits, 1k/2k/4k. 25/38/50 créditos a 1k/2k/4k |
+| **Rehacer o continuar una pieza ya renderizada en `2.1`** | `nano-banana-2.1` — mismos créditos que el default, pero **no son intercambiables al píxel**: a 4:5, el 2K del `3` devuelve 1817x2272 y el del `2.1` devolvía 1856x2304. Es la razón para nombrarlo: reproducibilidad, no precio |
+| Iteración rápida (variaciones, drafts) | `nano-banana-2-lite` — ~2s contra ~15-20s, mismos créditos que el default a 1k, **solo 1k**. Iterá composición acá y rendereá la elegida en el default |
+| **Texto adentro de la imagen** (titular, packaging legible, placa) | `nano-banana-pro` — **4x los créditos del default**. Es lo único en lo que gana claro: si el prompt dice "no text", no lo levantes |
+| Edit puntual con control fino | `gpt-image-2.5-sunburst` (la tool rutea por `/v1/images/edits` cuando hay refs) |
+| OpenAI ya es la respuesta y querés el rápido | `gpt-image-2.5-flare` — mismos créditos que `sunburst` a la mitad de latencia |
 
-**Default razonable**: Gemini Pro para final, Gemini Flash para iterar.
+**Default razonable**: `nano-banana-3` para todo, `nano-banana-2-lite` para
+iterar, `nano-banana-pro` **solo** si hay texto en la imagen. Ojo con la familia
+`gpt-image`: son **200/300/400 créditos a 1k/2k/4k, 8x el default** — no es el
+lugar para volumen ni para iterar.
+
+Moverse del default es **opt-in**: se hace cuando la pieza necesita para lo que
+ese otro modelo *sirve*, o cuando la persona pidió ese modelo **en esta
+conversación** — nunca por tu cuenta porque uno se lea como "el mejor". Y un
+pedido que cubrió una imagen **no se arrastra** al batch siguiente.
+
+**Alias viejos**: `nano-banana-2` es un alias deprecado de `nano-banana-2.1`
+(renderiza y cobra como 2.1 — **no** como el default) y `nano-banana` es la
+generación anterior, solo 1k y a los mismos créditos que el default — nombralos
+únicamente para reproducir un render viejo.
 
 ---
 
@@ -143,11 +161,11 @@ El usuario tiene una imagen base y quiere cambiarle algo: el fondo, un elemento,
 
 La tool `generate_image` abstrae esto, pero conviene saber qué hace por debajo para escribir bien el prompt:
 
-- **Gemini multimodal** (`gemini-3-pro-image`, `gemini-2.5-flash-image-preview`): las refs viajan como bloques `image_url` en `chat/completions`. Funciona perfecto con texto + N imágenes. **Pasale las refs, mencionalas en el prompt.**
+- **Familia Nano Banana** (`nano-banana-3`, `nano-banana-2.1`, `nano-banana-2-lite`, `nano-banana-pro`): las refs viajan como bloques `image_url` en `chat/completions`. Funciona perfecto con texto + N imágenes. **Pasale las refs, mencionalas en el prompt.**
 - **Familia gpt-image** (`gpt-image-2`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`): si pasás `reference_paths`, la tool va por `/v1/images/edits` (multipart). La primera imagen es la "base", las demás son adicionales. Si NO pasás refs, va por `/v1/images/generations` (texto puro). **`sunburst` es el que mejor sostiene el control en ediciones**; `flare` es el rápido para explorar.
-- **Imagen / Flux / Grok-Imagine**: solo `/generations`, NO soportan refs. Si pedís refs con esos modelos, la tool tira error explícito — usá Gemini o la familia gpt-image.
+- **No hay otros**: el catálogo de imagen son esas dos familias y nada más. `flux-3-max` y `grok-imagine` son modelos de **video** (`generate_video`), no de imagen, e "Imagen" de Google no está en el catálogo. Si los pasás como `model` de `generate_image`, la tool rechaza el valor.
 
-**Regla simple**: si querés refs y dudás, usá Gemini.
+**Regla simple**: si querés refs y dudás, usá el default, `nano-banana-3`.
 
 ---
 

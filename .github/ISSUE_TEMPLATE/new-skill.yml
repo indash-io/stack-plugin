@@ -14,7 +14,7 @@ body:
     id: nombre
     attributes:
       label: Nombre propuesto
-      description: En minúsculas y con guiones, como las que ya están (`ads`, `ugc-generator`).
+      description: En minúsculas y con guiones, como las que ya están (`all-videos`, `ugc-generator`).
       placeholder: landing-copy
     validations:
       required: true

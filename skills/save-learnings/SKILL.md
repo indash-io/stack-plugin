@@ -75,10 +75,8 @@ a mano.
 Trabajo silencioso: releé la conversación de punta a punta antes de hablar.
 
 1. **Qué skills del stack se usaron.** Anotá los nombres **exactos** (los de las
-   carpetas de `skills/`): `ads`, `all-videos`, `carruseles`, `content-brief`,
-   `edicion-ugc`, `email-marketing-ecomm`, `hyperframes`, `new-client`,
-   `stack-overview`, `stories-nano-banana`, `ugc-generator`,
-   `ugc-video-prompts`. Contá solo las que **se ejecutaron** en esta sesión, no
+   carpetas de `skills/`): `all-videos`, `brief-review`, `edicion-ugc`,
+   `hyperframes`, `locuciones`, `stack-overview`, `ugc-generator`. Contá solo las que **se ejecutaron** en esta sesión, no
    las que se mencionaron al pasar.
 2. **Qué versión del plugin es.** Leé el campo `version` de
    `"${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json"`. Si esa ruta no se

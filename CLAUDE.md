@@ -2,7 +2,7 @@
 
 **Alcance de este archivo.** Esto es la guía para **desarrollar el plugin** (no para usarlo). Solo se carga como contexto cuando abrís *este repo* como directorio de trabajo. **No viaja con la instalación**: cuando alguien instala el plugin y lo usa en la carpeta de su cliente, este `CLAUDE.md` no se carga (lo dice la doc oficial de plugins). La política que recibe el *usuario* del stack vive en `hooks/context/stack-policy.md`, inyectada por el hook de SessionStart.
 
-> Si estás buscando **cómo usar** el stack (instalar, generar carruseles/stories), eso está en `README.md`.
+> Si estás buscando **cómo usar** el stack (instalar, generar videos y locuciones), eso está en `README.md`.
 
 ### El stack cruza dos repos
 
@@ -103,9 +103,11 @@ El `SKILL.md` referencia esos archivos por ruta relativa (ej: `` `instructions/0
 
 El plugin tiene tres familias de skills:
 
-- **Onboarding / planificación**: `new-client` (el onboarding entero de una marca en Indash: ubica el workspace, carga el material al CKB con las tools de onboarding, ofrece `analyze_brand` y la confirmación rama por rama, y al final, opcional, arma la carpeta local con el `CLAUDE.md` de marca escrito desde Indash) y `content-brief` (arma el brief del período y orquesta a las de ejecución). No tienen `style/` de prompts. **`content-brief` es un wrapper fino, a propósito**: la metodología (el `AGENT.md` y las skills `ecom-founder` + `content-brief-builder`) vive en mkt-agents y la sirve `get_brand_context` en vivo, la misma que usa el agente de briefs de la app. No copies esos textos acá: habría dos fuentes y divergirían. La skill solo fija el orden de las tools (`get_brand_context` → armar → `save_brief`), el fallback sin contexto y el handoff. **`new-client` sigue el mismo patrón**: las preguntas de cada paso y qué acepta cada campo los sirve `get_brand_onboarding` con `include_guide` (el copy del onboarding vive en mkt-agents); la skill fija el orden, la regla de procedencia (a ningún campo entra nada que la persona no haya dicho, pegado, subido o aprobado en la conversación), la mecánica de la carga masiva y el circuito del análisis (derivado, nace `pending`, lo confirma un humano). La carpeta local es un paso opcional al final y su `CLAUDE.md` se escribe desde Indash, nunca desde el sitio: el disco nunca es fuente del onboarding. Hasta la 0.18.0 esto eran dos skills (`new-client` + `brand-onboarding`); se unificaron en la 0.19.0 porque eran dos puertas para el mismo cliente.
-- **Contenido visual de Instagram**: `carruseles` (genera las imágenes vía MCP, elige modelo por slide) y `stories-nano-banana`. Comparten el esqueleto intake → discovery → decisions → concept → prompts → output. Al tocar una, fijate si aplica a la otra.
-- **Otras piezas de performance**: `ads` (Meta), `ugc-video-prompts`, `ugc-generator` y `all-videos` (video), `hyperframes` (post-producción: edición y armado de la pieza final con HyperFrames — es *prompt-only*, no usa tools del MCP y renderiza local con Node 22+ y FFmpeg), `edicion-ugc` (post-producción determinística: monta clips de avatar/UGC con FFmpeg + whisper-cpp según reglas medidas contra 21 ediciones manuales; **es la única skill con código ejecutable** — `scripts/editar.py` + `scripts/setup.sh` — y su venv vive **fuera** del plugin, en `~/.indash/edicion-ugc/venv`, porque la cache del plugin se pisa en cada auto-update), `email-marketing-ecomm`. Varias se importaron de skills externas y se alinearon a la convención del stack (gate, persistencia en `exports/<tipo>/`, herencia de marca del cliente). `ugc-generator` es la excepción de persistencia: es el proceso de producción end-to-end de UGC y guarda en su propia estructura por video (`<Cliente>/V<N>-<Producto>/` con `SCRIPTS.md`), no en `exports/videos/`.
+- **Producción de video y voz**: `ugc-generator` (proceso end-to-end de UGC: pedido → guiones → frames → clips verificados; guarda en su propia estructura por video, `<Cliente>/V<N>-<Producto>/` con `SCRIPTS.md`, no en `exports/videos/`), `all-videos` (multi-shot con modelo por shot) y `locuciones` (voz en off con Gemini TTS).
+- **Post-producción**: `hyperframes` (edición y armado de la pieza final con HyperFrames — es *prompt-only*, no usa tools del MCP y renderiza local con Node 22+ y FFmpeg) y `edicion-ugc` (montaje determinístico de clips de avatar/UGC con FFmpeg + whisper-cpp según reglas medidas contra 21 ediciones manuales; **es la única skill con código ejecutable** — `scripts/editar.py` + `scripts/setup.sh` — y su venv vive **fuera** del plugin, en `~/.indash/edicion-ugc/venv`, porque la cache del plugin se pisa en cada auto-update).
+- **Soporte**: `stack-overview` (qué hace el stack, y la política para clientes sin hooks), `/save-learnings` (manual) y `brief-review` (draft: audita un brief que mandó el cliente).
+
+Hasta la 0.20.0 el plugin traía además `new-client`, `content-brief`, `carruseles`, `stories-nano-banana`, `ads`, `ugc-video-prompts` y `email-marketing-ecomm`. Se sacaron en la 0.21.0.
 
 **Convención transversal que comparten todas**: aplican el gate del MCP `indash`, heredan la marca del `CLAUDE.md` + `brand/` del cliente, y **guardan el entregable en disco** en `exports/<tipo>/` (o `briefs/`) con nombre `<AAAA-MM-DD>_<slug>_v<N>.md`. Esa convención vive en `hooks/context/stack-policy.md` (fuente única) y se inyecta en cada sesión — no la dupliques por skill.
 
@@ -126,7 +128,7 @@ seis.
 
 ```yaml
 ---
-name: ads                    # tiene que coincidir con el nombre de la carpeta
+name: all-videos             # tiene que coincidir con el nombre de la carpeta
 description: …               # cuándo dispararla — es lo que ve el agente
 language: es
 owner: manuel-soria          # login de GitHub del dueño: quien revisa los PRs que la tocan
@@ -168,7 +170,7 @@ reviewed: 2026-08-25         # última vez que un humano leyó y validó el cont
   - `.claude-plugin/plugin.json` + `.mcp.json` → el formato propio de **Claude Code**.
   - `plugin.json` + `mcp.json` en la raíz → la spec **[Agent Plugins 1.0.0](https://agent-plugins.org)** (open, vendor-neutral; TSC con Amazon, Cursor, Microsoft, OpenAI y Vercel).
 
-  Conviven sin pisarse: cada cliente lee el suyo y **ignora el del otro**. Es lo que hace que las 11 skills + el conector `indash` se puedan instalar fuera de Claude Code.
+  Conviven sin pisarse: cada cliente lee el suyo y **ignora el del otro**. Es lo que hace que las skills + el conector `indash` se puedan instalar fuera de Claude Code.
 - El `plugin.json` de la raíz usa un **schema cerrado**: los únicos campos top-level permitidos son `$schema`, `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, `keywords` y `extensions`. Cualquier otra cosa se pone bajo `extensions["ai.indash.stack"]`. El validador lo hace cumplir.
 - **Lo que NO viaja a clientes conformes:** el hook de `SessionStart` es específico de Claude Code — la spec no define hooks. En Cursor/Copilot/Codex la política **no se auto-inyecta**; el equivalente portable es la skill `stack-overview`, que la lleva adentro. Si cambiás la política, cambian **los dos**.
 - `core/skills/` no es un segundo directorio descubrible: la spec solo mira `skills/*/SKILL.md`. Sigue siendo canon consumido por referencia desde las skills de ejecución.

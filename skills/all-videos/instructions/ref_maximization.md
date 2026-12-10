@@ -48,7 +48,7 @@ For every anticipated shot, decide:
 For each gap, mark it as one of:
 
 - **`USER_ONLY`** — must come from the user (real-world specific: their face, their store, their owned product variant, their team).
-- **`GENERATABLE`** — can be created with Nano Banana (Gemini 2.5 Flash Image) because it is a generic subject that doesn't carry brand-specific identity (a plate, a hand, a generic adult silhouette, a palette anchor still).
+- **`GENERATABLE`** — can be created with Nano Banana because it is a generic subject that doesn't carry brand-specific identity (a plate, a hand, a generic adult silhouette, a palette anchor still).
 - **`SKIPPABLE`** — Seedance can hallucinate this acceptably; only worth a ref if the user wants extra control.
 
 ### 4. Build the ASK block — present to user, stop, wait

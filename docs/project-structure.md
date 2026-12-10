@@ -1,7 +1,7 @@
 # Spec: estructura unificada de carpeta cliente-proyecto
 
-> **Estado: ADOPTADA en la release 0.4.0 del plugin (2026-07-23).** El dueño
-> del scaffolding es este plugin (skill `new-client`); el Studio abre estas
+> **Estado: ADOPTADA en la release 0.4.0 del plugin (2026-07-23).** El scaffolding
+> lo hacía la skill `new-client`, que salió del plugin en la 0.21.0; el Studio abre estas
 > carpetas nativo y solo exige `creatives/`. Una sola carpeta = un cliente =
 > un proyecto del Studio. Esta página (en el repo del plugin) es la fuente
 > canónica de la convención; `hooks/context/stack-policy.md` la inyecta en
@@ -47,7 +47,7 @@ del Studio) y se define quién escribe qué.
 
 | Artefacto | Writer | Notas |
 |---|---|---|
-| Estructura inicial + CLAUDE.md rico | **plugin `new-client`** | Trae productos/brand del MCP de Indash |
+| Estructura inicial + CLAUDE.md rico | A mano o el Studio (hasta la 0.20.0, la skill `new-client`) | Productos y brand salen del MCP de Indash |
 | `creatives/*.json` | Studio ↔ Claude (dos manos) | Serialización canónica 2-space+`\n` |
 | `assets/*` | Studio (imports), plugin (onboarding), Claude (generación) | Content-addressed cuando aplica |
 | `exports/`, `versions/` | Studio | |

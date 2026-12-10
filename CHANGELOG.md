@@ -1,5 +1,82 @@
 # Changelog
 
+## 0.22.0 — 2026-12-10
+
+**Nano Banana 3 pasa a ser el default.** Acompaña al modelo `nano-banana-3` del
+conector (GA 2026-12-08, indash-io/mkt-agents PR #373). El modelo ya estaba
+disponible y cobrando bien, pero ninguna skill sabía que existía, así que ningún
+agente lo iba a elegir.
+
+> **Requiere el PR del server que mueve el default.** El default del tool vive en
+> el catálogo de `indash-io/mkt-agents`, no acá. **No taguear ni publicar este
+> release antes de que ese PR mergee**, o las skills contradicen al catálogo.
+
+- **`nano-banana-3` es el default** en `core/skills/prompt-craft` y en
+  `stack-overview`: el más nuevo de la familia, 25/38/50 créditos a 1k/2k/4k.
+  Decisión de Totó del 2026-12-10, sobre el dato de que cuesta **exactamente lo
+  mismo** que `nano-banana-2.1`, arriba y abajo (mismos créditos y mismo precio
+  upstream en las tres resoluciones).
+- **`nano-banana-2.1` queda por reproducibilidad, no por precio.** Cuesta igual,
+  pero **no son intercambiables al píxel**: a 4:5, el 2K del `3` devuelve
+  1817x2272 y el del `2.1` devolvía 1856x2304. Es el modelo a nombrar para
+  rehacer o continuar una pieza ya renderizada en `2.1`.
+- **La regla de opt-in se conserva**, solo cambia cuál es el default: moverse del
+  default se hace cuando la pieza necesita para lo que ese otro modelo sirve, o
+  cuando la persona lo pidió en esa conversación — nunca porque uno se lea como
+  "el mejor", y un pedido que cubrió una imagen no se arrastra al batch siguiente.
+- **`prompt-craft` dejó de mandar IDs del gateway.** Su tabla de selección
+  nombraba `google/gemini-3-pro-image` y `google/gemini-2.5-flash-image-preview`,
+  que **no son valores válidos** del param `model` de `generate_image` — el
+  param toma los alias del catálogo. Y su "default razonable: Gemini Pro para
+  final" empujaba justo al modelo que la auditoría de gasto del 2026-11-20 marcó
+  como el más caro y el peor elegido.
+- **`nano-banana-pro` pasa a ser opt-in explícito** en las dos skills: 4x los
+  créditos del default y gana claro en **una** cosa, texto adentro de la imagen.
+- **Créditos y resoluciones corregidos** en la tabla de `stack-overview`:
+  `nano-banana-2-lite` y `nano-banana` cuestan **lo mismo** que el `2.1` a 1k (no
+  "la mitad" ni "el más barato" — eso quedó viejo cuando `nano-banana-2` se
+  repuntó al `2.1`), la familia `gpt-image` es 200/300/400 créditos a 1k/2k/4k
+  (8x el default) y las tres de OpenAI hacen **1k/2k/4k**, no solo 1k.
+- **`all-videos` ya no fija el modelo del frame 0** en `"nano-banana"` (la
+  generación anterior): deja que salga el default del tool.
+- **Sin medición de calidad propia.** De `nano-banana-3` está verificado que
+  renderiza, cobra la fila correcta y devuelve las dimensiones esperadas — no que
+  rinda mejor en frames de producto o UGC. El default se movió por paridad de
+  precio y por ser el más nuevo, no por un A/B nuestro.
+- **Alias viejos documentados como tales:** `nano-banana-2` renderiza y cobra
+  como `nano-banana-2.1` — **no** como el default nuevo. El alias no se repunta:
+  arrastra la fila de billing y cambiaría en silencio lo que renderizan Studio y
+  las skills que lo nombran a mano.
+- **Modelos de imagen que no existen, afuera.** `prompt-craft` ofrecía "Imagen /
+  Flux / Grok-Imagine" como alternativas de `generate_image`: `flux-3-max` y
+  `grok-imagine` son modelos de **video** y la Imagen de Google no está en el
+  catálogo. El catálogo de imagen son dos familias, Nano Banana y `gpt-image`.
+
+## 0.21.0 — 2026-11-01
+
+**El plugin se achica a video, voz y post-producción.** Salen siete skills, borradas
+de una sin pasar por `deprecated`, por decisión de Totó.
+
+- **Skills borradas:** `new-client`, `content-brief`, `carruseles`,
+  `stories-nano-banana`, `ads`, `ugc-video-prompts` y `email-marketing-ecomm`
+  (las que nacieron en junio, en la estructura inicial del plugin). Quien las
+  tenga instaladas las pierde en el próximo `/plugin marketplace update indash`.
+- **Quedan:** `ugc-generator`, `all-videos`, `locuciones`, `hyperframes`,
+  `edicion-ugc`, `stack-overview`, `/save-learnings` y `brief-review` (draft).
+- **Referencias limpias:** las skills que quedan ya no derivan a las borradas
+  (`hyperframes`, `all-videos`, `ugc-generator`, `locuciones`, `save-learnings`,
+  `brief-review`, el script de `edicion-ugc`). La política del hook, `stack-overview`,
+  el README, el `CLAUDE.md`, la spec de carpetas y las plantillas de issues
+  se sincronizaron.
+- **Sin conteos fijos:** la política y `stack-overview` dejan de decir "12 skills"
+  y "41 tools". El conteo de tools ya estaba mal (el conector tiene 46 desde las
+  tools de Drive) y se volvía a romper con cada cambio.
+- **Carpeta del cliente:** `exports/` queda con `videos/` y `audio/`. Las carpetas
+  `carruseles/`, `stories/`, `ads/` y `emails/` salen de la convención porque
+  ninguna skill escribe ahí.
+- **Manifiestos:** descripción y keywords de los dos `plugin.json` y del
+  `marketplace.json` reescritas sin las piezas que ya no hace.
+
 ## 0.20.0 — 2026-09-24
 
 **Voz.** Acompaña a la tool `generate_speech` del conector (Gemini 3.8 TTS,

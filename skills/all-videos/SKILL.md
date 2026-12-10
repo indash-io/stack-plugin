@@ -61,7 +61,7 @@ Read these files in order before producing anything. **Si el modo es `single_sho
 8. `reference/seedance_2_params.md` — valid Seedance 2.0 parameters
 9. `reference/camera_vocabulary.md` — allowed camera/shot terms
 10. `reference/refs_strategy.md` — when refs are CRITICAL / RECOMMENDED / OPTIONAL by use case
-11. `reference/nano_banana_prompts.md` — grammar for Gemini 2.5 Flash Image ref generation (refs auxiliares)
+11. `reference/nano_banana_prompts.md` — grammar for Nano Banana ref generation (refs auxiliares)
 12. `reference/motion_prompts.md` **[MCP]** — grammar for the 30–60 word motion prompt that `generate_video` consumes
 13. `reference/model_selection.md` **[MCP]** — decision tree Seedance vs Omni vs seedance-ark vs Kling vs Veo vs grok, workflow draft→final, y best practices por modelo (single-take validado, stop-motion discreto, negative-space choreography)
 14. `reference/hypermotion_fpv.md` **[CONDICIONAL]** — leer SOLO si el brief pide hypermotion / FPV / drone race / flythrough / recorrido continuo / cámara que "vuela"
@@ -129,7 +129,7 @@ Tres llamadas a tools del MCP, en secuencia:
 **5.1 — Generar frame 0** con `mcp__indash__generate_image`:
 - `prompt`: descripción de la escena estática siguiendo `reference/nano_banana_prompts.md` (variante "frame 0 protagonista" — composición con headroom para animación).
 - `reference_image_urls`: las URLs de producto / imagen ref que pasó el user en el brief (+ opcionalmente 1 style ref si la incluyó).
-- `model`: `"nano-banana"` (default).
+- `model`: dejalo sin poner y sale el default del tool, `nano-banana-3`. Para rehacer un frame 0 ya generado en `nano-banana-2.1`, pedí `"nano-banana-2.1"` explícito: cuesta lo mismo, pero no son iguales al píxel. Ver la tabla de `core/skills/prompt-craft/SKILL.md`.
 - `aspect_ratio`: match al aspect ratio del video final (9:16 o 16:9 — son las únicas que banca el MCP).
 - Output: URL pública del frame 0.
 
@@ -186,7 +186,7 @@ El output final **se muestra en el chat Y se guarda en disco** — no es opciona
   - `<concepto-slug>` = el concepto/producto en kebab-case, sin acentos (ej. "Solar 04 demo" → `solar-04-demo`).
   - `v<N>` = versión: `v1` la primera; **versioná, no pises** — si el nombre ya existe, subí a `v2`, `v3`… A/B → sufijo `-A` / `-B`.
 - **Assets** (frames 0 generados, videos descargados, refs auxiliares) van en una subcarpeta homónima sin `.md`: `exports/videos/2026-06-17_solar-04-demo_v1/`.
-- Si **no** hay estructura de cliente en el directorio actual, guardá en `./exports/videos/` del directorio de trabajo (creándolo) y avisale al user que conviene dar de alta el cliente con `new-client` para tener todo ordenado.
+- Si **no** hay estructura de cliente en el directorio actual, guardá en `./exports/videos/` del directorio de trabajo (creándolo) y avisale al user que conviene armar la carpeta del cliente para tener todo ordenado.
 - Al entregar, decí en una línea exactamente dónde lo guardaste (la ruta).
 
 ---

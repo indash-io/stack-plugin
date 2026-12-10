@@ -4,7 +4,7 @@ La UI de cada plataforma se dibuja **encima** de tu video. Lo que cae debajo de
 esa UI no existe.
 
 > **Estado de estos números.** Son la convención operativa del stack — la misma
-> base que usa `stories-nano-banana` (zona segura vertical 14%–85%), extendida a
+> base de Stories (zona segura vertical 14%–85%), extendida a
 > Reels, TikTok y ads. **No** salen de la documentación de HyperFrames: son del
 > oficio. Las plataformas cambian su UI sin avisar, así que tratalos como
 > **margen conservador**, no como spec, y **verificá** contra el spec vigente de

@@ -1,6 +1,6 @@
 ---
 name: brief-review
-description: "Revisa un brief que mandó el cliente ya hecho — no lo escribe, lo audita. Baja el archivo (xlsx, docx, pdf, csv, texto), lo cruza contra el criterio de producción del stack y devuelve tres cosas: qué está mal o es riesgoso, qué necesitamos del cliente, y un draft del mensaje para mandarle. Disparala cuando llegue un brief nuevo a revisar, cuando pidan \"revisá este brief\", \"¿está completo?\", \"¿esto lo podemos ejecutar?\", o cuando caiga una alerta de brief nuevo en el channel de Slack. Para ARMAR un brief desde cero es content-brief, no esta."
+description: "Revisa un brief que mandó el cliente ya hecho — no lo escribe, lo audita. Baja el archivo (xlsx, docx, pdf, csv, texto), lo cruza contra el criterio de producción del stack y devuelve tres cosas: qué está mal o es riesgoso, qué necesitamos del cliente, y un draft del mensaje para mandarle. Disparala cuando llegue un brief nuevo a revisar, cuando pidan \"revisá este brief\", \"¿está completo?\", \"¿esto lo podemos ejecutar?\", o cuando caiga una alerta de brief nuevo en el channel de Slack. No arma un brief desde cero: solo audita uno que ya existe."
 language: es
 owner: manuel-soria
 status: draft
